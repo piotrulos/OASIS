@@ -44,7 +44,7 @@ namespace OASIS
 
             if (Input.GetMouseButtonDown(1))
             {
-                var index = attachedTo;
+                int index = attachedTo;
                 detach();
                 onDetach?.Invoke(index);
                 if (!disableSound) MasterAudio.PlaySound3DAndForget("CarBuilding", sourceTrans: transform, variationName: "disassemble");
@@ -63,7 +63,7 @@ namespace OASIS
             rigidbody = GetComponent<Rigidbody>();
             if (bolts != null)
             {
-                for (var i = 0; i < bolts.Length; i++) bolts[i].onTightnessSet += (deltaTightness) => tightness += deltaTightness;
+                for (int i = 0; i < bolts.Length; i++) bolts[i].onTightnessSet += (deltaTightness) => tightness += deltaTightness;
             }
             if (!useCustomLayerMask) layerMask = 1 << 19;
         }
@@ -72,7 +72,7 @@ namespace OASIS
         {
             if (!transform.parent) return;
 
-            var i = Array.IndexOf(triggers, other);
+            int i = Array.IndexOf(triggers, other);
             if (i >= 0) inTriggerIndex = i;
         }
 
@@ -104,7 +104,7 @@ namespace OASIS
         {
             if (bolts != null)
             {
-                for (var i = 0; i < bolts.Length; i++) bolts[i].gameObject.SetActive(true);
+                for (int i = 0; i < bolts.Length; i++) bolts[i].gameObject.SetActive(true);
             }
             if (!rigidbody) rigidbody = GetComponent<Rigidbody>();
 
@@ -124,7 +124,7 @@ namespace OASIS
         {
             if (bolts != null)
             {
-                for (var i = 0; i < bolts.Length; i++)
+                for (int i = 0; i < bolts.Length; i++)
                 {
                     bolts[i].gameObject.SetActive(false);
                     bolts[i].tightness = 0;

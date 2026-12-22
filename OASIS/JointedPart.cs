@@ -15,7 +15,7 @@ namespace OASIS
         {
             if (bolts == null) return;
 
-            for (var i = 0; i < bolts.Length; i++)
+            for (int i = 0; i < bolts.Length; i++)
             {
                 bolts[i].onTightnessSet += (deltaTightness) =>
                 {
@@ -35,7 +35,7 @@ namespace OASIS
 
         public void OnJointBreak(float breakForce)
         {
-            var index = attachedTo;
+            int index = attachedTo;
             detach();
             onBreak?.Invoke(index, breakForce);
             if (!disableSound) MasterAudio.PlaySound3DAndForget("CarBuilding", sourceTrans: transform, variationName: "disassemble");

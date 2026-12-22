@@ -1,6 +1,4 @@
-using System.Diagnostics;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 [assembly: AssemblyTitle("OASIS")]
@@ -12,5 +10,5 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTrademark("")]
 [assembly: ComVisible(false)]
 [assembly: Guid("f1ea3dd0-3c85-4991-8cd3-eeeff7a5f696")]
-[assembly: AssemblyFileVersion("1.4.2")]
+[assembly: AssemblyFileVersion("1.4.3")]
 [assembly: AssemblyVersion("1.0.0.0")]

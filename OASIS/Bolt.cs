@@ -86,13 +86,11 @@ namespace OASIS
             {
                 spanner = GameObject.Find("PLAYER/Pivot/AnimPivot/Camera/FPSCamera").transform.Find("2Spanner");
 
-                var fsm = spanner.Find("Pivot/Ratchet").GetComponent<PlayMakerFSM>();
+                PlayMakerFSM fsm = spanner.Find("Pivot/Ratchet").GetComponent<PlayMakerFSM>();
                 fsm.InitializeFSM();
                 ratchetSwitch = fsm.FsmVariables.FindFsmBool("Switch");
 
-                fsm = spanner.Find("Raycast").GetComponents<PlayMakerFSM>()[1];
-                fsm.InitializeFSM();
-                highlightMaterial = ((SetMaterial)fsm.FsmStates[2].Actions[1]).material.Value;
+                highlightMaterial = spanner.Find("Raycast").GetPlayMaker("Check").GetState("Set Material").GetAction<SetMaterial>(1).material.Value;
             }
         }
 

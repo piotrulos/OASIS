@@ -22,7 +22,7 @@ namespace OASIS
 
         public void Update()
         {
-            if (raycast(out var hit, maxInteractionDistance, layerMask) && hit.collider.gameObject == gameObject)
+            if (raycast(out RaycastHit hit, maxInteractionDistance, layerMask) && hit.collider.gameObject == gameObject)
             {
                 if (!isMouseOver)
                 {
@@ -48,7 +48,7 @@ namespace OASIS
                 lastFrame = Time.frameCount;
             }
 
-            if (raycasts.TryGetValue(layerMask, out var cache))
+            if (raycasts.TryGetValue(layerMask, out RaycastHit cache))
             {
                 if (cache.collider || cache.distance >= distance)
                 {
